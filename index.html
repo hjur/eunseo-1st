@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>은서의 첫 생일, 가족과 함께해요</title>
+    <!-- 카카오톡 미리보기: 아래 주소의 '내아이디'와 저장소 이름을 실제 주소로 바꿔주세요 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="은서의 첫 생일에 초대합니다">
+<meta property="og:description" content="가족과 함께하는 은서의 첫 생일">
+<meta property="og:image" content="https://내아이디.github.io/dol-invite/images/og.jpg">
+<meta property="og:url" content="https://내아이디.github.io/dol-invite/">
+
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Barlow Condensed (사진 속 모던 폰트 무드), Gowun Batang, Noto Serif KR, Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gallery: {
+                            bg: '#ECEBEA',       /* 외곽 갤러리 배경 */
+                            canvas: '#F7F6F4',   /* 달항아리 순백 화이트 캔버스 */
+                            card: '#FFFFFF',     /* 순백 카드 표면 */
+                            pearl: '#F1F0EE',    /* 은빛 저고리 펄 그레이 */
+                        },
+                        lacquer: {
+                            black: '#18181A',    /* 자개 칠기 딥 블랙 */
+                            charcoal: '#2E2E32', /* 본문 딥 차콜 */
+                            muted: '#6E6E75',    /* 서브 그레이 */
+                            silver: '#9B9FA6',   /* 자개 은빛 텍스트 */
+                        },
+                        crimson: {
+                            main: '#B52227',     /* 다홍 치마 포인트 레드 */
+                            deep: '#91191D',     /* 호버 딥 크림슨 */
+                            soft: '#FDF2F2',     /* 은은한 다홍 틴트 */
+                        }
+                    },
+                    fontFamily: {
+                        serifKr: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                        batang: ['"Gowun Batang"', 'serif'],
+                        sansKr: ['"Noto Sans KR"', 'sans-serif'],
+                        displayEn: ['"Barlow Condensed"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 전체 배경 및 기본 타이포그래피 설정 */
+        body {
+            background-color: #ECEBEA;
+            color: #18181A;
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+
+        /* 달항아리 갤러리 캔버스 질감 */
+        .gallery-canvas {
+            background-color: #F7F6F4;
+            box-shadow: 0 24px 60px rgba(24, 24, 26, 0.09), 0 4px 16px rgba(24, 24, 26, 0.04);
+        }
+
+        /* 자개(Najeon) 느낌의 은은한 홀로그램 보더 라인 */
+        .najeon-line {
+            background: linear-gradient(90deg, 
+                rgba(24,24,26,0.04) 0%, 
+                rgba(130,158,155,0.38) 35%, 
+                rgba(166,142,174,0.38) 65%, 
+                rgba(24,24,26,0.04) 100%
+            );
+        }
+
+        /* 메인 이미지 하단 자연스러운 갤러리 화이트 페이드 */
+        .hero-fade-bottom {
+            background: linear-gradient(to bottom, rgba(247, 246, 244, 0) 0%, rgba(247, 246, 244, 0.85) 75%, #F7F6F4 100%);
+        }
+
+        /* 스크롤 페이드인 애니메이션 클래스 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 토스트 메시지 애니메이션 */
+        @keyframes toastSlideUp {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .toast-show {
+            animation: toastSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-8 px-0 sm:px-4">
+
+    <!-- 모바일 초대장 메인 컨테이너 (max-width: 440px) -->
+    <main class="w-full max-w-[440px] gallery-canvas min-h-screen sm:min-h-0 sm:rounded-3xl overflow-hidden relative border border-black/[0.06]">
+        
+        <!-- 1. 메인 이미지 히어로 섹션 (main.jpg 무드 반영) -->
+        <section class="relative w-full bg-[#F6F5F3]">
+            <!-- 상단 자개 블랙 미세 포인트 바 -->
+            <div class="h-1 w-full bg-lacquer-black"></div>
+
+            <!-- 메인 이미지 컨테이너 -->
+            <div class="relative w-full overflow-hidden">
+                <img 
+                    src="main.jpg" 
+                    alt="은서의 첫 생일 메인 사진" 
+                    class="w-full h-auto object-cover block select-none"
+                    onerror="this.onerror=null; this.src='https://placehold.co/880x1180/F6F5F3/18181A?text=EUNSEO+1st+Birthday';"
+                >
+                <!-- 사진 하단 경계를 부드럽게 이어주는 그라데이션 -->
+                <div class="absolute inset-x-0 bottom-0 h-14 hero-fade-bottom pointer-events-none"></div>
+            </div>
+
+            <!-- 메인 타이틀 블록 (사진의 모던한 에디토리얼 톤과 연결) -->
+            <div class="pt-4 pb-8 px-7 text-center relative z-10 reveal">
+                <!-- 전통 낙관 느낌의 미니 다홍 포인트 심볼 -->
+                <div class="inline-flex items-center justify-center mb-4">
+                    <span class="w-2 h-2 rotate-45 bg-crimson-main"></span>
+                </div>
+
+                <h1 class="font-serifKr text-[26px] leading-[1.42] font-medium text-lacquer-black tracking-tight mb-2">
+                    은서의 첫 생일,
+                </h1>
+                <p class="font-batang text-[18px] text-lacquer-charcoal font-normal tracking-wide">
+                    가족과 함께해요
+                </p>
+
+                <!-- 일시/장소 요약 캡션 -->
+                <div class="mt-6 pt-5 border-t border-black/[0.08] flex flex-col items-center">
+                    <span class="font-displayEn uppercase tracking-[0.22em] text-sm text-lacquer-muted font-normal">
+                        2027. 01. 16. SAT · PM 12:00
+                    </span>
+                    <span class="text-xs text-lacquer-muted mt-1 tracking-wider font-light">
+                        코트야드 메리어트 수원 수원키친
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 자개 빛 은은한 구분선 -->
+        <div class="px-8">
+            <div class="h-[1px] w-full najeon-line"></div>
+        </div>
+
+        <!-- 2. 초대 문구 섹션 -->
+        <section class="py-12 px-8 text-center relative reveal">
+            <div class="font-batang text-[15.5px] leading-[2.2] text-lacquer-charcoal space-y-5">
+                <p>작은 아이가 어느새 한 살이 되었어요.</p>
+                <p>
+                    한 해 동안 은서를 아껴주신 가족들과<br>
+                    소박하게 첫 생일을 보내려고 해요.
+                </p>
+                <p class="text-lacquer-muted">
+                    편한 마음으로 오셔서 함께 축하해 주세요.
+                </p>
+            </div>
+
+            <!-- 하단 에디토리얼 시그니처 -->
+            <div class="mt-10 flex items-center justify-center gap-3">
+                <span class="w-6 h-[1px] bg-black/15"></span>
+                <span class="font-displayEn uppercase tracking-[0.28em] text-xs text-lacquer-silver font-normal">
+                    Eunseo’s First Milestone
+                </span>
+                <span class="w-6 h-[1px] bg-black/15"></span>
+            </div>
+        </section>
+
+        <!-- 자개 빛 은은한 구분선 -->
+        <div class="px-8">
+            <div class="h-[1px] w-full najeon-line"></div>
+        </div>
+
+        <!-- 3. 일시 & 2027년 1월 미니 캘린더 섹션 -->
+        <section class="py-12 px-7 reveal">
+            <div class="text-center mb-7">
+                <p class="font-displayEn uppercase tracking-[0.28em] text-xs text-lacquer-silver mb-1.5">
+                    Date & Calendar
+                </p>
+                <h2 class="font-serifKr text-lg font-medium text-lacquer-black">
+                    2027년 1월 16일 토요일
+                </h2>
+                <p class="text-sm text-lacquer-muted mt-1 font-light">
+                    오후 12시
+                </p>
+
+                <!-- D-Day 카운트다운 뱃지 (칠기 블랙 & 다홍 레드 포인트) -->
+                <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-black/[0.08] shadow-2xs text-xs text-lacquer-black font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-main animate-pulse"></span>
+                    <span id="dday-text">은서의 첫 생일까지 계산 중...</span>
+                </div>
+            </div>
+
+            <!-- 2027년 1월 미니 달력 카드 (갤러리 화이트 & 자개 블랙 톤) -->
+            <div class="bg-white border border-black/[0.07] rounded-2xl p-5 shadow-[0_6px_24px_rgba(24,24,26,0.03)]">
+                <div class="flex items-baseline justify-between mb-4 pb-3 border-b border-black/[0.06]">
+                    <span class="font-displayEn text-2xl font-light text-lacquer-black tracking-[0.12em]">
+                        2027. 01
+                    </span>
+                    <span class="font-displayEn text-xs text-lacquer-silver tracking-[0.25em] uppercase">
+                        January
+                    </span>
+                </div>
+
+                <!-- 요일 헤더 (2027년 1월 1일은 금요일) -->
+                <div class="grid grid-cols-7 text-center text-[11px] font-displayEn tracking-widest text-lacquer-silver mb-3">
+                    <span class="text-crimson-main/80">SUN</span>
+                    <span>MON</span>
+                    <span>TUE</span>
+                    <span>WED</span>
+                    <span>THU</span>
+                    <span>FRI</span>
+                    <span class="text-lacquer-black font-medium">SAT</span>
+                </div>
+
+                <!-- 날짜 그리드 (2027년 1월: 1일 금요일 시작, 31일까지) -->
+                <div class="grid grid-cols-7 gap-y-2 text-center text-[13px] font-sansKr text-lacquer-charcoal items-center">
+                    <!-- 1주: 일~목 빈칸, 금(1), 토(2) -->
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="py-1.5 text-lacquer-muted">1</span>
+                    <span class="py-1.5 text-lacquer-muted">2</span>
+
+                    <!-- 2주: 3 ~ 9 -->
+                    <span class="py-1.5 text-crimson-main/75">3</span>
+                    <span class="py-1.5">4</span>
+                    <span class="py-1.5">5</span>
+                    <span class="py-1.5">6</span>
+                    <span class="py-1.5">7</span>
+                    <span class="py-1.5">8</span>
+                    <span class="py-1.5">9</span>
+
+                    <!-- 3주: 10 ~ 16 (16일 토요일: 은서 다홍 치마 포인트 컬러!) -->
+                    <span class="py-1.5 text-crimson-main/75">10</span>
+                    <span class="py-1.5">11</span>
+                    <span class="py-1.5">12</span>
+                    <span class="py-1.5">13</span>
+                    <span class="py-1.5">14</span>
+                    <span class="py-1.5">15</span>
+                    <div class="flex flex-col items-center justify-center relative">
+                        <span class="w-8 h-8 rounded-full bg-crimson-main text-white font-medium flex items-center justify-center shadow-md shadow-crimson-main/25 ring-4 ring-crimson-main/10">
+                            16
+                        </span>
+                    </div>
+
+                    <!-- 4주: 17 ~ 23 -->
+                    <span class="py-1.5 text-crimson-main/75">17</span>
+                    <span class="py-1.5">18</span>
+                    <span class="py-1.5">19</span>
+                    <span class="py-1.5">20</span>
+                    <span class="py-1.5">21</span>
+                    <span class="py-1.5">22</span>
+                    <span class="py-1.5">23</span>
+
+                    <!-- 5주: 24 ~ 30 -->
+                    <span class="py-1.5 text-crimson-main/75">24</span>
+                    <span class="py-1.5">25</span>
+                    <span class="py-1.5">26</span>
+                    <span class="py-1.5">27</span>
+                    <span class="py-1.5">28</span>
+                    <span class="py-1.5">29</span>
+                    <span class="py-1.5">30</span>
+
+                    <!-- 6주: 31 -->
+                    <span class="py-1.5 text-crimson-main/75">31</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- 캘린더 하단 범례 -->
+                <div class="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-center gap-2 text-[11.5px] text-lacquer-muted">
+                    <span class="w-2 h-2 rounded-full bg-crimson-main inline-block"></span>
+                    <span>1월 16일 (토) 오후 12시 · 은서 첫 생일</span>
+                </div>
+            </div>
+
+            <!-- 캘린더 저장 버튼 (.ics 다운로드 - 자개 칠기 블랙 버튼) -->
+            <div class="mt-5">
+                <button 
+                    type="button"
+                    onclick="downloadICS()"
+                    class="w-full py-3.5 px-5 rounded-xl bg-lacquer-black hover:bg-lacquer-charcoal active:scale-[0.99] text-white text-sm font-normal tracking-wide transition-all duration-200 flex items-center justify-center gap-2 shadow-sm">
+                    <i data-lucide="calendar-plus" class="w-4 h-4 text-white/80"></i>
+                    <span>캘린더 저장</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 자개 빛 은은한 구분선 -->
+        <div class="px-8">
+            <div class="h-[1px] w-full najeon-line"></div>
+        </div>
+
+        <!-- 4. 오시는 길 & 장소 섹션 -->
+        <section class="py-12 px-7 reveal">
+            <div class="text-center mb-7">
+                <p class="font-displayEn uppercase tracking-[0.28em] text-xs text-lacquer-silver mb-1.5">
+                    Location
+                </p>
+                <h2 class="font-serifKr text-lg font-medium text-lacquer-black">
+                    코트야드 메리어트 수원
+                </h2>
+                <p class="text-[15px] text-lacquer-charcoal font-medium mt-0.5">
+                    수원키친 (Suwon Kitchen)
+                </p>
+                <p class="text-xs text-lacquer-muted mt-2.5 leading-relaxed font-light">
+                    경기 수원시 영통구 광교호수공원로 320
+                </p>
+            </div>
+
+            <!-- 주소 카드 & 복사 -->
+            <div class="bg-white border border-black/[0.07] rounded-2xl p-5 mb-3.5 shadow-[0_6px_24px_rgba(24,24,26,0.03)]">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-gallery-pearl border border-black/[0.06] flex items-center justify-center shrink-0 mt-0.5 text-lacquer-black">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-lacquer-silver mb-0.5">도로명 주소</p>
+                        <p id="venue-address" class="text-[13.5px] text-lacquer-black font-medium leading-snug">
+                            경기 수원시 영통구 광교호수공원로 320
+                        </p>
+                        <p class="text-[11.5px] text-lacquer-muted mt-1 font-light">
+                            코트야드 바이 메리어트 수원 2층 수원키친
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 주소 복사 버튼 -->
+                <button 
+                    type="button"
+                    onclick="copyAddress()"
+                    class="mt-4 w-full py-2.5 px-4 rounded-xl bg-gallery-canvas hover:bg-gallery-pearl border border-black/[0.09] text-lacquer-black text-xs font-medium transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-[0.99]">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-lacquer-muted"></i>
+                    <span>주소 복사하기</span>
+                </button>
+            </div>
+
+            <!-- 지도 보기 버튼 (네이버 지도 / 카카오맵) -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <a 
+                  id="naver"
+                    href="#" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="py-3 px-3 rounded-xl bg-white hover:bg-gallery-pearl border border-black/[0.08] text-lacquer-black text-xs font-medium transition-colors flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#03C75A]"></span>
+                    <span>네이버 지도</span>
+                    <i data-lucide="external-link" class="w-3 h-3 text-lacquer-silver"></i>
+                </a>
+
+                <a 
+                id="kakao"
+                    href="#" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="py-3 px-3 rounded-xl bg-white hover:bg-gallery-pearl border border-black/[0.08] text-lacquer-black text-xs font-medium transition-colors flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#FEE500] border border-[#E5CE00]"></span>
+                    <span>카카오맵</span>
+                    <i data-lucide="external-link" class="w-3 h-3 text-lacquer-silver"></i>
+                </a>
+                <a 
+                id="tmap"
+                    href="#" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="py-3 px-3 rounded-xl bg-white hover:bg-gallery-pearl border border-black/[0.08] text-lacquer-black text-xs font-medium transition-colors flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#cb00e5] border border-[#cb00e5]"></span>
+                    <span>티맵</span>
+                    <i data-lucide="external-link" class="w-3 h-3 text-lacquer-silver"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. 푸터 섹션 -->
+        <footer class="pt-7 pb-12 px-6 text-center bg-gallery-pearl/70 border-t border-black/[0.06] reveal">
+            <p class="font-displayEn uppercase tracking-[0.25em] text-xs text-lacquer-silver mb-1.5">
+                Thank you for celebrating with us
+            </p>
+            <p class="font-batang text-xs text-lacquer-muted">
+                은서의 첫 번째 생일을 함께 빛내주셔서 감사합니다.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- 토스트 알림 UI (자개 블랙 배경 & 다홍 포인트) -->
+    <div id="toast" class="fixed bottom-7 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-lacquer-black/95 text-white px-5 py-3 rounded-full shadow-xl border border-white/10 flex items-center gap-2 text-xs font-normal whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-crimson-main"></span>
+            <span id="toast-message">주소가 복사되었습니다</span>
+        </div>
+    </div>
+
+    <script>
+      const CONFIG = {
+  date: "2027-01-16",          // 예시 날짜 (YYYY-MM-DD)
+  start: "12:00",              // 시작 시간
+  end: "14:00",                // 종료 시간
+  place: "코트야드 메리어트 수원 수원키친",             // 장소 이름
+  address: "경기 수원시 영통구 광교호수공원로 320",
+  lat: 37.28455941741359, lng: 127.05753004975465, // 지도 좌표 (카카오맵/네이버지도에서 확인)
+  rsvpUrl: "",                 // 구글 폼 주소. 비워두면 '참석 여부' 영역이 숨겨져요
+  photos: []                   // 예: ["images/p1.jpg","images/p2.jpg"]. 비워두면 사진첩이 숨겨져요
+};
+const $ = id => document.getElementById(id);
+
+const c = CONFIG, enc = encodeURIComponent;
+
+$("kakao").href = `https://map.kakao.com/link/to/${enc(c.place)},${c.lat},${c.lng}`;
+$("naver").href = `nmap://route/car?dlat=${c.lat}&dlng=${c.lng}&dname=${enc(c.place)}&appname=${location.hostname||"invite"}`;
+$("tmap").href  = `tmap://route?goalname=${enc(c.place)}&goaly=${c.lat}&goalx=${c.lng}`;
+
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+
+        /**
+         * 토스트 메시지 표시 함수
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.remove('toast-show');
+            void toast.offsetWidth; // 리플로우 트리거
+            toast.classList.add('toast-show');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        /**
+         * 주소 클립보드 복사 함수 (iFrame 환경 호환 execCommand 적용)
+         */
+        function copyAddress() {
+            const address = "경기 수원시 영통구 광교호수공원로 320";
+            
+            const tempInput = document.createElement("textarea");
+            tempInput.value = address;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                showToast("주소가 복사되었습니다");
+            } catch (err) {
+                showToast("주소 복사에 실패했습니다. 직접 선택해 복사해주세요.");
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        /**
+         * .ics 캘린더 일정 파일 생성 및 다운로드 함수
+         * 일시: 2027년 1월 16일 토요일 오후 12:00 ~ 14:00 (KST)
+         */
+        function downloadICS() {
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Eunseo First Birthday//Invitation//KO",
+                "CALSCALE:GREGORIAN",
+                "METHOD:PUBLISH",
+                "BEGIN:VEVENT",
+                "UID:eunseo-1st-birthday-20270116@invitation",
+                "DTSTAMP:20261209T000000Z",
+                "DTSTART;TZID=Asia/Seoul:20270116T120000",
+                "DTEND;TZID=Asia/Seoul:20270116T140000",
+                "SUMMARY:은서 첫 생일잔치🫶",
+                "DESCRIPTION:은서 첫 생일잔치🫶",
+                "LOCATION:코트야드 메리어트 수원 수원키친 (경기 수원시 영통구 광교호수공원로 320)",
+                "BEGIN:VALARM",
+                "TRIGGER:-PT2H",
+                "ACTION:DISPLAY",
+                "DESCRIPTION:은서의 첫 생일 잔치 2시간 전입니다.",
+                "END:VALARM",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            try {
+                const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.setAttribute("download", "은서의_첫_생일_초대장.ics");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showToast("캘린더 일정(.ics) 파일이 저장되었습니다");
+            } catch (error) {
+                showToast("일정 저장 중 오류가 발생했습니다");
+            }
+        }
+
+        /**
+         * D-Day 카운트다운 계산 (목표일: 2027년 1월 16일)
+         */
+        function updateDDay() {
+            const ddayEl = document.getElementById('dday-text');
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const targetDate = new Date(2027, 0, 16); // 월은 0부터 시작 (0 = 1월)
+
+            const diffTime = targetDate.getTime() - today.getTime();
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays > 0) {
+                ddayEl.textContent = `은서의 첫 생일까지 D-${diffDays}`;
+            } else if (diffDays === 0) {
+                ddayEl.textContent = `오늘은 은서의 첫 번째 생일입니다 (D-Day)`;
+            } else {
+                ddayEl.textContent = `은서의 첫 생일이 지났습니다 (D+${Math.abs(diffDays)})`;
+            }
+        }
+
+        /**
+         * 스크롤 페이드인 애니메이션 (Intersection Observer)
+         */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -30px 0px"
+            });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // 페이지 로드 시 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDDay();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
