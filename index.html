@@ -312,7 +312,7 @@
                     onclick="downloadICS()"
                     class="w-full py-3.5 px-5 rounded-xl bg-lacquer-black hover:bg-lacquer-charcoal active:scale-[0.99] text-white text-sm font-normal tracking-wide transition-all duration-200 flex items-center justify-center gap-2 shadow-sm">
                     <i data-lucide="calendar-plus" class="w-4 h-4 text-white/80"></i>
-                    <span>캘린더 저장</span>
+                    <span>구글 캘린더 저장</span>
                 </button>
             </div>
         </section>
@@ -492,44 +492,53 @@ $("tmap").href  = `tmap://route?goalname=${enc(c.place)}&goaly=${c.lat}&goalx=${
          * 일시: 2027년 1월 16일 토요일 오후 12:00 ~ 14:00 (KST)
          */
         function downloadICS() {
-            const icsContent = [
-                "BEGIN:VCALENDAR",
-                "VERSION:2.0",
-                "PRODID:-//Eunseo First Birthday//Invitation//KO",
-                "CALSCALE:GREGORIAN",
-                "METHOD:PUBLISH",
-                "BEGIN:VEVENT",
-                "UID:eunseo-1st-birthday-20270116@invitation",
-                "DTSTAMP:20261209T000000Z",
-                "DTSTART;TZID=Asia/Seoul:20270116T120000",
-                "DTEND;TZID=Asia/Seoul:20270116T140000",
-                "SUMMARY:은서 첫 생일잔치🫶",
-                "DESCRIPTION:은서 첫 생일잔치🫶",
-                "LOCATION:코트야드 메리어트 수원 수원키친 (경기 수원시 영통구 광교호수공원로 320)",
-                "BEGIN:VALARM",
-                "TRIGGER:-PT2H",
-                "ACTION:DISPLAY",
-                "DESCRIPTION:은서의 첫 생일 잔치 2시간 전입니다.",
-                "END:VALARM",
-                "END:VEVENT",
-                "END:VCALENDAR"
-            ].join("\r\n");
+            // const icsContent = [
+            //     "BEGIN:VCALENDAR",
+            //     "VERSION:2.0",
+            //     "PRODID:-//Eunseo First Birthday//Invitation//KO",
+            //     "CALSCALE:GREGORIAN",
+            //     "METHOD:PUBLISH",
+            //     "BEGIN:VEVENT",
+            //     "UID:eunseo-1st-birthday-20270116@invitation",
+            //     "DTSTAMP:20261209T000000Z",
+            //     "DTSTART;TZID=Asia/Seoul:20270116T120000",
+            //     "DTEND;TZID=Asia/Seoul:20270116T140000",
+            //     "SUMMARY:은서 첫 생일잔치🫶",
+            //     "DESCRIPTION:은서 첫 생일잔치🫶",
+            //     "LOCATION:코트야드 메리어트 수원 수원키친 (경기 수원시 영통구 광교호수공원로 320)",
+            //     "BEGIN:VALARM",
+            //     "TRIGGER:-PT2H",
+            //     "ACTION:DISPLAY",
+            //     "DESCRIPTION:은서의 첫 생일 잔치 2시간 전입니다.",
+            //     "END:VALARM",
+            //     "END:VEVENT",
+            //     "END:VCALENDAR"
+            // ].join("\r\n");
 
-            try {
-                const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.setAttribute("download", "은서의_첫_생일_초대장.ics");
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
+            const googleCalUrl =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent("은서돌잔치🫶") +
+  "&dates=20270116T120000/20270116T140000" +
+  "&ctz=Asia/Seoul" +
+  "&details=" + encodeURIComponent("은서 첫 생일잔치") +
+  "&location=" + encodeURIComponent("코트야드 메리어트 수원 수원키친 (경기 수원시 영통구 광교호수공원로 320)");
+
+window.open(googleCalUrl, "_blank");
+            // try {
+            //     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            //     const url = URL.createObjectURL(blob);
+            //     const link = document.createElement("a");
+            //     link.href = url;
+            //     link.setAttribute("download", "은서의_첫_생일_초대장.ics");
+            //     document.body.appendChild(link);
+            //     link.click();
+            //     document.body.removeChild(link);
+            //     URL.revokeObjectURL(url);
                 
-                showToast("캘린더 일정(.ics) 파일이 저장되었습니다");
-            } catch (error) {
-                showToast("일정 저장 중 오류가 발생했습니다");
-            }
+            //     showToast("캘린더 일정(.ics) 파일이 저장되었습니다");
+            // } catch (error) {
+            //     showToast("일정 저장 중 오류가 발생했습니다");
+            // }
         }
 
         /**
@@ -573,7 +582,6 @@ $("tmap").href  = `tmap://route?goalname=${enc(c.place)}&goaly=${c.lat}&goalx=${
 
             reveals.forEach(el => observer.observe(el));
         }
-
         // 페이지 로드 시 초기화
         window.addEventListener('DOMContentLoaded', () => {
             updateDDay();
